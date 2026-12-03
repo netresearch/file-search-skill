@@ -81,6 +81,16 @@ def run_raw(payload_text: str) -> tuple[int, str]:
     return p.returncode, p.stdout
 
 
+def load_hook(path: str):
+    """Import the hook file as a module, or raise ImportError naming it."""
+    spec = importlib.util.spec_from_file_location("nudge", path)
+    if spec is None or spec.loader is None:
+        raise ImportError(f"cannot load hook module from {path}")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 def main() -> int:
     fails = 0
     sid = f"test-{uuid.uuid4()}"
@@ -109,6 +119,19 @@ def main() -> int:
             print(
                 f"  {'OK  ' if ok else 'FEHL'} {name:44} erwartet={want!s:12} erhalten={got}"
             )
+
+        # A path without a Python loader is named in an ImportError, not
+        # dereferenced as a missing spec.
+        try:
+            load_hook(os.path.splitext(HOOK)[0] + ".txt")
+            refused = False
+        except ImportError as exc:
+            refused = "pre_bash_search_nudge.txt" in str(exc)
+        fails += 0 if refused else 1
+        print(
+            f"  {'OK  ' if refused else 'FEHL'} {'Pfad ohne Python-Loader: ImportError':44} "
+            f"erwartet=True         erhalten={refused}"
+        )
 
         # The state lives in a directory of the user's own under the temp
         # directory, closed to group and others.
@@ -160,9 +183,7 @@ def main() -> int:
             # neither read as state nor written.
             key = hashlib.sha256(b"test-planted").hexdigest()[:16]
             sys.dont_write_bytecode = True  # no __pycache__ beside the hook
-            spec = importlib.util.spec_from_file_location("nudge", HOOK)
-            nudge = importlib.util.module_from_spec(spec)
-            spec.loader.exec_module(nudge)
+            nudge = load_hook(HOOK)
             hashes = [
                 hashlib.sha256(n.encode("utf-8")).hexdigest()[:12]
                 for n in nudge.detect("grep -rn A src/")
