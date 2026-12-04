@@ -20,7 +20,7 @@
         "ai-agent-skill": "skills/file-search/SKILL.md"
     },
     "support": {
-        "issues": "https://github.com/netresearch/file-search-skill/issues",
-        "source": "https://github.com/netresearch/file-search-skill"
+        "issues": "https://github.com/lufox-digital/file-search-skill/issues",
+        "source": "https://github.com/lufox-digital/file-search-skill"
     }
 }
