@@ -44,7 +44,7 @@ Add the [Lufox marketplace](https://github.com/lufox-digital/claude-code-marketp
 
 ```bash
 # Claude Code
-/plugin marketplace add netresearch/claude-code-marketplace
+/plugin marketplace add lufox-digital/claude-code-marketplace
 /plugin install file-search@netresearch-claude-code-marketplace
 ```
 
