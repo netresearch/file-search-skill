@@ -5,13 +5,13 @@
   "description": "Lufox AI skill for efficient code and file search using ripgrep, ast-grep, fd, rga, tokei.",
   "license": "(MIT AND CC-BY-SA-4.0)",
   "author": "Lufox Digital GmbH (https://www.lufox.de/)",
-  "homepage": "https://github.com/netresearch/file-search-skill",
+  "homepage": "https://github.com/lufox-digital/file-search-skill",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/netresearch/file-search-skill.git"
+    "url": "git+https://github.com/lufox-digital/file-search-skill.git"
   },
   "bugs": {
-    "url": "https://github.com/netresearch/file-search-skill/issues"
+    "url": "https://github.com/lufox-digital/file-search-skill/issues"
   },
   "keywords": [
     "ai-agent-skill",

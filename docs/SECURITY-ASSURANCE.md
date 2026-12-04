@@ -3,7 +3,7 @@
 
 # Security assurance case — file-search-skill
 
-This document states what a user can expect from this repository in terms of security, and argues why that expectation holds. Every claim names the file that implements it. Reporting a vulnerability: see the [security policy](https://github.com/netresearch/.github/blob/main/SECURITY.md). Components and data flow: [ARCHITECTURE.md](ARCHITECTURE.md).
+This document states what a user can expect from this repository in terms of security, and argues why that expectation holds. Every claim names the file that implements it. Reporting a vulnerability: see the [security policy](https://github.com/lufox-digital/.github/blob/main/SECURITY.md). Components and data flow: [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## What the repository ships
 
@@ -43,7 +43,7 @@ The skill has no server component and handles no user accounts or credentials.
 | A release is tagged with inconsistent version metadata | Skill Validation checks that `SKILL.md` `metadata.version` matches `.claude-plugin/plugin.json`; the local pre-push hook runs `check-plugin-version.sh` for the same comparison | `.github/workflows/lint.yml`, `Build/hooks/pre-push`, `Build/Scripts/check-plugin-version.sh` |
 | A secret is committed | Betterleaks scans every push to `main` and every pull request to `main` | `.github/workflows/security.yml` |
 | A vulnerable or malicious dependency is added | Dependency review fails a pull request on vulnerabilities of severity high or above; Composer Audit checks the Composer dependencies against known advisories; Renovate proposes updates, including pre-commit hook revisions | `.github/workflows/security.yml`, `renovate.json` |
-| Insecure code or workflow patterns | Opengrep scans the code (failure threshold: [organisation SAST rule](https://github.com/netresearch/.github/blob/main/SECURITY.md#static-analysis-sast)); zizmor analyses the workflows; Skill Validation runs ShellCheck at severity `error` on every `*.sh` file and `ruff check` / `ruff format --check` on every Python file | `.github/workflows/security.yml`, `.github/workflows/lint.yml` |
+| Insecure code or workflow patterns | Opengrep scans the code (failure threshold: [organisation SAST rule](https://github.com/lufox-digital/.github/blob/main/SECURITY.md#static-analysis-sast)); zizmor analyses the workflows; Skill Validation runs ShellCheck at severity `error` on every `*.sh` file and `ruff check` / `ruff format --check` on every Python file | `.github/workflows/security.yml`, `.github/workflows/lint.yml` |
 
 Which of these checks must pass before a pull request can merge is set in the branch protection of `main`, not in this repository.
 
